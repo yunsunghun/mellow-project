@@ -1,0 +1,21 @@
+# Flutter 관련
+flutter_windows.zip
+*.zip
+flutter/
+
+# IDE 관련
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS 관련
+.DS_Store
+Thumbs.db
+
+# 로그 파일
+*.log
+
+# 임시 파일
+*.tmp
+*.temp

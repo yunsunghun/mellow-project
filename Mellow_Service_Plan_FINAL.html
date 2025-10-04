@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Mellow (멜로우) – 최종 서비스 기획서</title>
+<style>
+  :root {
+    --bg: #F5F0E6;
+    --ink: #2F2F2F;
+    --muted: #666;
+    --accent: #4C6A57;
+    --soft: #7BAACF;
+    --card: #ffffff;
+    --line: #e6e0d6;
+    --success: #4CAF50;
+    --warning: #FF9800;
+    --error: #F44336;
+    --critical: #E91E63;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", "Pretendard", sans-serif; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  header.cover { background: var(--card); border:1px solid var(--line); border-radius: 20px; padding: 40px; margin: 24px 0; }
+  .title { font-size: 36px; font-weight: 800; margin:0 0 8px 0; }
+  .subtitle { font-size: 16px; color: var(--muted); margin:0 0 16px 0; }
+  .meta { font-size: 13px; color: var(--muted); }
+  nav.toc { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 20px; margin: 24px 0; }
+  nav.toc h2 { font-size: 18px; margin:0 0 12px 0; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc ol { margin:0; padding-left: 18px; }
+  section.card { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 24px; margin: 16px 0 24px; }
+  section.card h2 { margin-top:0; font-size: 22px; }
+  ul, ol { line-height: 1.7; }
+  .pill { display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:#fff; margin:0 6px 6px 0; font-size: 13px; color:#333; }
+  .grid { display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .kpi-table { width:100%; border-collapse: collapse; }
+  .kpi-table th, .kpi-table td { border:1px solid var(--line); padding:10px; text-align:left; }
+  .kpi-table th { background:#faf8f4; }
+  .caption { font-size:12px; color:var(--muted); }
+  .footer { text-align:center; color:#888; font-size:12px; padding:24px 0 48px; }
+  img.responsive { width:100%; height:auto; border-radius: 12px; border:1px solid var(--line); }
+  .badge { background: #eef3ef; color:#2e4e3d; border: 1px solid #d9e6dd; padding:4px 8px; border-radius: 8px; font-size:12px; }
+  .highlight { background: #e8f5e8; border-left: 4px solid var(--success); padding: 12px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+  .warning { background: #fff3cd; border-left: 4px solid var(--warning); padding: 12px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+  .tech-stack { background: #f8f9fa; padding: 16px; border-radius: 8px; margin: 12px 0; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0; }
+  .feature-card { background: #fafafa; padding: 16px; border-radius: 8px; border: 1px solid var(--line); }
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+  .timeline-item { position: relative; margin-bottom: 20px; }
+  .timeline-item::before { content: ''; position: absolute; left: -22px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+  .cost-analysis { background: #f0f8ff; padding: 16px; border-radius: 8px; margin: 12px 0; }
+  .implementation { background: #e3f2fd; border: 2px solid var(--soft); padding: 16px; border-radius: 8px; margin: 12px 0; }
+  @media print {
+     nav.toc, .footer { display:none; }
+     body { background:white; }
+     section.card { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="cover">
+      <div class="title">Mellow (멜로우)</div>
+      <div class="subtitle">30-40대를 위한 성숙한 만남 앱 - 최종 구현 기획서</div>
+      <div class="meta">버전: 2025-01-15 (최적화) · 상태: <span class="badge">구현 준비 완료</span> · 개발기간: 6개월</div>
+    </header>
+
+    <nav class="toc">
+      <h2>목차</h2>
+      <ol>
+        <li><a href="#overview">프로젝트 개요</a></li>
+        <li><a href="#target">타겟 사용자</a></li>
+        <li><a href="#features">핵심 기능</a></li>
+        <li><a href="#tech">기술 스택</a></li>
+        <li><a href="#architecture">시스템 아키텍처</a></li>
+        <li><a href="#matching">매칭 시스템</a></li>
+        <li><a href="#chat">채팅 시스템</a></li>
+        <li><a href="#safety">안전성 & 모더레이션</a></li>
+        <li><a href="#monetization">수익화</a></li>
+        <li><a href="#roadmap">개발 로드맵</a></li>
+        <li><a href="#cost">비용 분석</a></li>
+        <li><a href="#kpi">성공 지표</a></li>
+        <li><a href="#risks">리스크 관리</a></li>
+        <li><a href="#competitive">경쟁사 분석</a></li>
+        <li><a href="#marketing">마케팅 전략</a></li>
+        <li><a href="#team">팀 구성</a></li>
+        <li><a href="#future">미래 계획</a></li>
+      </ol>
+    </nav>
+
+    <section id="overview" class="card">
+      <h2>프로젝트 개요 (웹+앱 크로스 플랫폼)</h2>
+      <div class="highlight">
+        <h3>🎯 서비스 컨셉 (웹+앱 통합)</h3>
+        <p><strong>Mellow</strong>는 30-40대를 위한 AI 기반 연애 상담 + 실시간 채팅 플랫폼입니다.</p>
+        <ul>
+          <li><strong>핵심 가치</strong>: AI 상담, 실시간 채팅, 음성 메시지, 크로스 플랫폼</li>
+          <li><strong>차별화</strong>: GPT-4 기반 연애 상담, 카톡 스타일 UI, 웹+앱 동시 지원</li>
+          <li><strong>목표</strong>: 1달 내 완성, 웹+앱 동시 출시</li>
+          <li><strong>핵심 전략</strong>: Flutter 크로스 플랫폼, AI 도구 활용, 비용 최적화</li>
+        </ul>
+      </div>
+      <div class="implementation">
+        <h3>🚀 웹+앱 크로스 플랫폼 전략</h3>
+        <div class="grid">
+          <div>
+            <h4>Flutter 크로스 플랫폼</h4>
+            <ul>
+              <li>하나의 코드로 웹+앱 동시 개발</li>
+              <li>Flutter Web으로 빠른 개발</li>
+              <li>앱으로 빌드하여 앱스토어 등록</li>
+              <li>실시간 웹 테스트</li>
+            </ul>
+          </div>
+          <div>
+            <h4>개발 효율성</h4>
+            <ul>
+              <li>ChatGPT: Flutter 코드 생성</li>
+              <li>GitHub Copilot: 실시간 완성</li>
+              <li>자동 배포: 웹+앱 동시 배포</li>
+              <li>비용 최적화: Node.js + MongoDB</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="warning">
+        <h3>⚠️ 웹+앱 개발 핵심 성공 요인</h3>
+        <ul>
+          <li><strong>Flutter 크로스 플랫폼</strong>: 하나의 코드로 웹+앱 동시 개발</li>
+          <li><strong>웹 우선 개발</strong>: 빠른 개발 및 테스트</li>
+          <li><strong>앱스토어 등록</strong>: 웹뷰 앱으로 앱스토어 출시</li>
+          <li><strong>비용 최적화</strong>: Node.js + MongoDB로 최저 비용</li>
+          <li><strong>실시간 테스트</strong>: 웹에서 실시간 디버깅</li>
+          <li><strong>자동 배포</strong>: 웹+앱 동시 배포</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="target" class="card">
+      <h2>타겟 사용자 (S급 분석)</h2>
+      <div class="highlight">
+        <h3>🎯 핵심 타겟 세그먼트</h3>
+        <div class="grid">
+          <div>
+            <h4>1차 타겟: 프리미엄 사용자 (70%)</h4>
+            <ul>
+              <li><strong>연령</strong>: 30-40대</li>
+              <li><strong>소득</strong>: 연 5,000만원 이상</li>
+              <li><strong>직업</strong>: 전문직, 관리직, 자영업자</li>
+              <li><strong>특성</strong>: 품질 중시, 시간 효율성 추구</li>
+              <li><strong>지불 의향</strong>: 높음 (월 10,000원 이상)</li>
+            </ul>
+          </div>
+          <div>
+            <h4>2차 타겟: 일반 사용자 (30%)</h4>
+            <ul>
+              <li><strong>연령</strong>: 28-45세</li>
+              <li><strong>소득</strong>: 연 3,000만원 이상</li>
+              <li><strong>직업</strong>: 직장인, 공무원, 교사</li>
+              <li><strong>특성</strong>: 안정성 중시, 신중한 접근</li>
+              <li><strong>지불 의향</strong>: 중간 (월 5,000원 이하)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="implementation">
+        <h3>📊 사용자 페르소나 분석</h3>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <h3>👨‍💼 김민수 (35세, IT 기업 과장)</h3>
+            <ul>
+              <li><strong>특성</strong>: 바쁜 직장인, 효율성 중시</li>
+              <li><strong>니즈</strong>: 시간 절약, 품질 높은 매칭</li>
+              <li><strong>Pain Point</strong>: 기존 앱의 낮은 매칭 품질</li>
+              <li><strong>기대</strong>: AI 기반 스마트 매칭</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>👩‍💼 이지은 (32세, 마케팅 팀장)</h3>
+            <ul>
+              <li><strong>특성</strong>: 커리어 우선, 진정성 추구</li>
+              <li><strong>니즈</strong>: 안전한 만남, 깊이 있는 대화</li>
+              <li><strong>Pain Point</strong>: 가벼운 접근, 일회성 만남</li>
+              <li><strong>기대</strong>: 관계 지속성 지원</li>
+            </ul>
+          </div>
+          <div class="feature-card">
+            <h3>👨‍💻 박준호 (38세, 프리랜서)</h3>
+            <ul>
+              <li><strong>특성</strong>: 유연한 시간, 네트워킹 중시</li>
+              <li><strong>니즈</strong>: 다양한 사람들과의 만남</li>
+              <li><strong>Pain Point</strong>: 제한된 접근 기회</li>
+              <li><strong>기대</strong>: 커뮤니티 기능</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="warning">
+        <h3>💡 사용자 니즈 및 Pain Point</h3>
+        <div class="grid">
+          <div>
+            <h4>핵심 니즈</h4>
+            <ul>
+              <li>안전하고 신뢰할 수 있는 만남</li>
+              <li>나이대에 맞는 성숙한 대화</li>
+              <li>관계 지속성을 위한 지원</li>
+              <li>개인정보 보호 및 프라이버시</li>
+              <li>효율적인 시간 활용</li>
+            </ul>
+          </div>
+          <div>
+            <h4>주요 Pain Point</h4>
+            <ul>
+              <li>기존 앱의 가벼움과 일회성</li>
+              <li>스팸과 부적절한 접근</li>
+              <li>낮은 매칭 품질</li>
+              <li>시간 낭비</li>
+              <li>개인정보 노출 우려</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="card">
+      <h2>핵심 기능 (1달 개발용 단순화)</h2>
+      <div class="highlight">
+        <h3>🚀 MVP 핵심 기능 (1개월)</h3>
+        <p><strong>목표</strong>: 카톡 스타일의 간단한 채팅 앱 + AI 연애상담</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>💬 채팅 시스템</h3>
+          <ul>
+            <li>실시간 1:1 채팅 (Firebase)</li>
+            <li>텍스트 메시지 (500자 제한)</li>
+            <li>이미지 전송 (5MB 제한)</li>
+            <li>메시지 상태 표시 (전송/읽음)</li>
+            <li>메시지 히스토리 저장</li>
+            <li>타이핑 표시</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>🎤 음성 메시지</h3>
+          <ul>
+            <li>음성 메시지 녹음 (30초)</li>
+            <li>음성 메시지 재생</li>
+            <li>음성 품질 최적화</li>
+            <li>음성 메시지 저장</li>
+            <li>음성 메시지 삭제</li>
+            <li>음성 메시지 검색</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>👤 프로필 관리 (카톡 스타일)</h3>
+          <ul>
+            <li>프로필 사진 (1장)</li>
+            <li>닉네임 (10자 이내)</li>
+            <li>상태 메시지 (50자 이내)</li>
+            <li>연령대 (20대/30대/40대)</li>
+            <li>지역 (시/구 선택)</li>
+            <li>관심사 (3개 선택)</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>🤖 AI 연애 상담</h3>
+          <ul>
+            <li>채팅형 AI 상담사</li>
+            <li>연애 고민 상담</li>
+            <li>데이트 조언</li>
+            <li>관계 개선 팁</li>
+            <li>감정 분석 및 조언</li>
+            <li>상담 히스토리 저장</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="implementation">
+        <h3>📈 추가 기능 (향후 개발)</h3>
+        <div class="grid">
+          <div>
+            <h4>채팅 고도화</h4>
+            <ul>
+              <li>음성 메시지 (30초)</li>
+              <li>메시지 검색</li>
+              <li>이모지 반응</li>
+              <li>메시지 수정/삭제</li>
+              <li>그룹 채팅</li>
+            </ul>
+          </div>
+          <div>
+            <h4>AI 상담 고도화</h4>
+            <ul>
+              <li>음성 상담</li>
+              <li>상황별 맞춤 조언</li>
+              <li>관계 단계별 가이드</li>
+              <li>감정 일기 기능</li>
+              <li>전문가 연결</li>
+            </ul>
+          </div>
+          <div>
+            <h4>프로필 확장</h4>
+            <ul>
+              <li>상세 프로필</li>
+              <li>관심사 태그</li>
+              <li>프로필 검증</li>
+              <li>상태 업데이트</li>
+              <li>프라이버시 설정</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tech" class="card">
+      <h2>기술 스택 (웹+앱 크로스 플랫폼)</h2>
+      <div class="tech-stack">
+        <h3>🔧 웹+앱 크로스 플랫폼 기술 스택</h3>
+        <div class="grid">
+          <div>
+            <h4>프론트엔드 (Flutter)</h4>
+            <ul>
+              <li><strong>Flutter 3.16+</strong>: 웹+앱 크로스 플랫폼</li>
+              <li><strong>Provider</strong>: 상태 관리</li>
+              <li><strong>Socket.io Client</strong>: 실시간 통신</li>
+              <li><strong>SharedPreferences</strong>: 로컬 저장소</li>
+              <li><strong>Record</strong>: 음성 메시지</li>
+              <li><strong>GetIt</strong>: 의존성 주입</li>
+            </ul>
+          </div>
+          <div>
+            <h4>백엔드 (Node.js)</h4>
+            <ul>
+              <li><strong>Node.js 20+</strong>: 런타임</li>
+              <li><strong>Express.js</strong>: 웹 프레임워크</li>
+              <li><strong>Socket.io</strong>: 실시간 채팅</li>
+              <li><strong>JWT</strong>: 사용자 인증</li>
+              <li><strong>Multer</strong>: 파일 업로드</li>
+              <li><strong>TypeScript</strong>: 타입 안정성</li>
+            </ul>
+          </div>
+          <div>
+            <h4>데이터베이스 & 호스팅</h4>
+            <ul>
+              <li><strong>MongoDB Atlas</strong>: NoSQL 데이터베이스</li>
+              <li><strong>MongoDB GridFS</strong>: 파일 저장</li>
+              <li><strong>Railway</strong>: 서버 호스팅</li>
+              <li><strong>Vercel</strong>: 웹 호스팅 (무료)</li>
+              <li><strong>GitHub Actions</strong>: CI/CD</li>
+            </ul>
+          </div>
+          <div>
+            <h4>배포 & 앱스토어</h4>
+            <ul>
+              <li><strong>Flutter Web</strong>: 웹 배포</li>
+              <li><strong>Flutter iOS</strong>: App Store 등록</li>
+              <li><strong>Flutter Android</strong>: Google Play 등록</li>
+              <li><strong>Capacitor</strong>: 웹뷰 앱 생성</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="implementation">
+        <h3>🚀 웹+앱 크로스 플랫폼 전략</h3>
+        <div class="grid">
+          <div>
+            <h4>Flutter 크로스 플랫폼 장점</h4>
+            <ul>
+              <li>하나의 코드: 웹+앱 동시 개발</li>
+              <li>빠른 개발: 웹에서 실시간 테스트</li>
+              <li>앱스토어 등록: 웹뷰 앱으로 출시</li>
+              <li>비용 절약: 개발 시간 50% 단축</li>
+            </ul>
+          </div>
+          <div>
+            <h4>개발 도구 활용</h4>
+            <ul>
+              <li>ChatGPT: Flutter 코드 생성</li>
+              <li>GitHub Copilot: 실시간 완성</li>
+              <li>Vercel: 웹 자동 배포</li>
+              <li>Capacitor: 앱 빌드</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="card">
+      <h2>시스템 아키텍처 (웹+앱 크로스 플랫폼)</h2>
+      <div class="implementation">
+        <h3>🏗️ 웹+앱 크로스 플랫폼 아키텍처</h3>
+        <div class="highlight">
+          <h4>실시간 채팅 + AI 상담 + 음성 메시지</h4>
+          <ol>
+            <li><strong>Flutter Web/App</strong>: 웹+앱 통합 인터페이스</li>
+            <li><strong>Railway (Node.js)</strong>: 서버 호스팅</li>
+            <li><strong>Socket.io</strong>: 실시간 채팅</li>
+            <li><strong>MongoDB Atlas</strong>: 데이터베이스</li>
+            <li><strong>MongoDB GridFS</strong>: 파일 저장</li>
+            <li><strong>OpenAI GPT-4</strong>: AI 연애 상담</li>
+            <li><strong>Vercel</strong>: 웹 호스팅 (무료)</li>
+          </ol>
+        </div>
+        <div class="warning">
+          <h4>웹+앱 크로스 플랫폼 장점</h4>
+          <ul>
+            <li>하나의 코드: 웹+앱 동시 개발</li>
+            <li>빠른 테스트: 웹에서 실시간 디버깅</li>
+            <li>앱스토어 등록: 웹뷰 앱으로 출시</li>
+            <li>비용 절약: 개발 시간 50% 단축</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="matching" class="card">
+      <h2>사용자 연결 시스템 (단순화)</h2>
+      <div class="highlight">
+        <h3>🚀 간단한 사용자 연결</h3>
+        <div class="grid">
+          <div>
+            <h4>기본 연결 방식</h4>
+            <ul>
+              <li>닉네임으로 검색</li>
+              <li>QR 코드 스캔</li>
+              <li>연락처에서 초대</li>
+              <li>랜덤 채팅 (선택사항)</li>
+            </ul>
+          </div>
+          <div>
+            <h4>프로필 기반 필터링</h4>
+            <ul>
+              <li>연령대 필터</li>
+              <li>지역 필터</li>
+              <li>관심사 필터</li>
+              <li>온라인 상태</li>
+            </ul>
+          </div>
+        </div>
+        <div class="warning">
+          <h4>연결 프로세스</h4>
+          <ol>
+            <li>사용자 검색 또는 QR 스캔</li>
+            <li>프로필 확인</li>
+            <li>채팅 요청 전송</li>
+            <li>상대방 수락 시 채팅 시작</li>
+            <li>차단/신고 기능</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="chat" class="card">
+      <h2>채팅 시스템 (단순화)</h2>
+      <div class="highlight">
+        <h3>🚀 Firebase 기반 실시간 채팅</h3>
+        <div class="grid">
+          <div>
+            <h4>메시지 처리 플로우</h4>
+            <ol>
+              <li>Flutter 앱 → Firestore</li>
+              <li>Firestore → 실시간 동기화</li>
+              <li>상대방 앱에 즉시 전달</li>
+              <li>로컬 캐싱으로 오프라인 지원</li>
+            </ol>
+          </div>
+          <div>
+            <h4>성능 최적화</h4>
+            <ul>
+              <li>Firestore 인덱싱</li>
+              <li>이미지 압축</li>
+              <li>로컬 캐싱</li>
+              <li>배치 처리</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>💬 메시지 타입</h3>
+          <ul>
+            <li><strong>텍스트</strong>: 500자, 이모지 지원</li>
+            <li><strong>이미지</strong>: 5MB, 자동 압축</li>
+            <li><strong>음성 통화</strong>: WebRTC</li>
+            <li><strong>상태 메시지</strong>: 프로필 업데이트</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>🔄 메시지 관리</h3>
+          <ul>
+            <li><strong>삭제</strong>: 양방향 삭제</li>
+            <li><strong>검색</strong>: Firestore 쿼리</li>
+            <li><strong>백업</strong>: Firestore 자동</li>
+            <li><strong>차단</strong>: 사용자 차단</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>📱 실시간 기능</h3>
+          <ul>
+            <li><strong>타이핑 표시</strong>: 실시간</li>
+            <li><strong>온라인 상태</strong>: 실시간</li>
+            <li><strong>읽음 확인</strong>: 읽음/읽지 않음</li>
+            <li><strong>푸시 알림</strong>: Firebase FCM</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>🤖 AI 연애 상담</h3>
+          <ul>
+            <li><strong>채팅형 상담</strong>: GPT-4 기반</li>
+            <li><strong>연애 고민</strong>: 상황별 조언</li>
+            <li><strong>데이트 팁</strong>: 구체적 제안</li>
+            <li><strong>관계 개선</strong>: 단계별 가이드</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety" class="card">
+      <h2>안전성 & 모더레이션 (단순화)</h2>
+      <div class="highlight">
+        <h3>🚀 기본 안전 시스템</h3>
+        <div class="grid">
+          <div>
+            <h4>기본 필터링</h4>
+            <ul>
+              <li>키워드 필터링 (100개 패턴)</li>
+              <li>스팸 계정 탐지</li>
+              <li>프로필 검증 (이메일)</li>
+              <li>사용자 신고 시스템</li>
+            </ul>
+          </div>
+          <div>
+            <h4>사용자 보호</h4>
+            <ul>
+              <li>차단 기능</li>
+              <li>신고 기능</li>
+              <li>프라이버시 설정</li>
+              <li>계정 삭제</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="warning">
+        <h3>📊 안전 지표</h3>
+        <ul>
+          <li><strong>신고 처리</strong>: 24시간 내</li>
+          <li><strong>차단 기능</strong>: 즉시 적용</li>
+          <li><strong>프라이버시</strong>: 기본 보호</li>
+          <li><strong>사용자 만족도</strong>: 4.0/5.0 목표</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="monetization" class="card">
+      <h2>수익화 (단순화)</h2>
+      <div class="highlight">
+        <h3>💰 간단한 수익화 모델</h3>
+        <div class="grid">
+          <div>
+            <h4>구독 모델</h4>
+            <ul>
+              <li><strong>프리미엄</strong>: 월 4,900원</li>
+              <li><strong>연간 할인</strong>: 20% 할인</li>
+            </ul>
+          </div>
+          <div>
+            <h4>AI 상담 수익</h4>
+            <ul>
+              <li><strong>AI 상담</strong>: 월 10회 무료</li>
+              <li><strong>추가 상담</strong>: 1회 500원</li>
+              <li><strong>무제한 상담</strong>: 월 2,900원</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>💎 프리미엄 기능</h3>
+          <ul>
+            <li><strong>무제한 AI 상담</strong></li>
+            <li><strong>고급 프로필</strong></li>
+            <li><strong>우선 지원</strong></li>
+            <li><strong>광고 제거</strong></li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>📈 수익성 분석</h3>
+          <ul>
+            <li><strong>LTV</strong>: 60,000원 (12개월)</li>
+            <li><strong>CAC</strong>: 10,000원</li>
+            <li><strong>월 수익 목표</strong>: 500만원 (6개월 후)</li>
+            <li><strong>ARPU</strong>: 3,000원</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="card">
+      <h2>개발 로드맵 (웹+앱 크로스 플랫폼)</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Week 1: 웹 개발 시작 (7일)</h3>
+          <ul>
+            <li>Flutter Web 프로젝트 생성</li>
+            <li>Node.js + Express 서버 설정</li>
+            <li>MongoDB Atlas 데이터베이스 설정</li>
+            <li>Railway 호스팅 설정</li>
+            <li>웹에서 기본 UI 테스트</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Week 2: 실시간 채팅 (웹) (7일)</h3>
+          <ul>
+            <li>Socket.io 실시간 채팅</li>
+            <li>메시지 전송/수신</li>
+            <li>이미지 업로드 (MongoDB GridFS)</li>
+            <li>타이핑 표시</li>
+            <li>웹에서 실시간 테스트</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Week 3: AI 상담 + 앱 빌드 (7일)</h3>
+          <ul>
+            <li>Express API 설정</li>
+            <li>OpenAI GPT-4 연동</li>
+            <li>AI 연애 상담 시스템</li>
+            <li>음성 메시지 녹음/재생</li>
+            <li>Flutter 앱 빌드 (iOS/Android)</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Week 4: 출시 + 배포 (7일)</h3>
+          <ul>
+            <li>Vercel 웹 배포</li>
+            <li>앱스토어 심사 제출</li>
+            <li>테스트 및 버그 수정</li>
+            <li>웹+앱 동시 출시</li>
+            <li>성능 최적화</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="implementation">
+        <h3>📊 비용 최적화 개발 마일스톤</h3>
+        <div class="grid">
+          <div>
+            <h4>비용 최적화 개발 목표</h4>
+            <ul>
+              <li><strong>Week 1</strong>: Node.js + MongoDB 기본 설정</li>
+              <li><strong>Week 2</strong>: Socket.io 실시간 채팅</li>
+              <li><strong>Week 3</strong>: AI 상담 + 음성 메시지</li>
+              <li><strong>Week 4</strong>: 완성 + 앱스토어 출시</li>
+            </ul>
+          </div>
+          <div>
+            <h4>비용 최적화 장점</h4>
+            <ul>
+              <li><strong>최저 비용</strong>: Firebase 대비 80% 절약</li>
+              <li><strong>고정 비용</strong>: 예측 가능한 월 비용</li>
+              <li><strong>성능 우수</strong>: Socket.io 실시간 채팅</li>
+              <li><strong>확장성</strong>: 수평 확장 가능</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cost" class="card">
+      <h2>비용 분석 (비용 최적화)</h2>
+      <div class="cost-analysis">
+        <h3>💰 비용 최적화 비용</h3>
+        <div class="grid">
+          <div>
+            <h4>개발 비용 (1개월)</h4>
+            <ul>
+              <li><strong>AI 도구</strong>: ChatGPT Plus, GitHub Copilot</li>
+              <li><strong>개발 시간</strong>: Node.js + MongoDB로 효율적</li>
+              <li><strong>총 개발비</strong>: 약 200만원</li>
+            </ul>
+          </div>
+          <div>
+            <h4>월 운영 비용 (단계별)</h4>
+            <ul>
+              <li><strong>초기 (0-100명)</strong>: 22,000원/월</li>
+              <li><strong>성장 (100-1000명)</strong>: 140,000원/월</li>
+              <li><strong>확장 (1000명+)</strong>: 1,103,000원/월</li>
+              <li><strong>OpenAI API</strong>: 별도 (사용량 기반)</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="highlight">
+          <h4>비용 최적화 수익성 전망</h4>
+          <ul>
+            <li><strong>손익분기점</strong>: 50명 유료 사용자</li>
+            <li><strong>목표 사용자</strong>: 6개월 후 1000명</li>
+            <li><strong>예상 월 수익</strong>: 500만원 (6개월 후)</li>
+            <li><strong>ROI 달성</strong>: 6개월 후</li>
+            <li><strong>총 비용</strong>: Firebase 대비 80% 절약</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="kpi" class="card">
+      <h2>성공 지표 (S급 목표)</h2>
+      <div class="highlight">
+        <h3>📊 단계별 KPI 목표</h3>
+      </div>
+      <table class="kpi-table">
+        <thead>
+          <tr><th>분류</th><th>지표</th><th>설명</th><th>3개월</th><th>6개월</th><th>12개월</th><th>24개월</th></tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="3">사용자</td><td>DAU</td><td>일일 활성 사용자</td><td>500명</td><td>2,000명</td><td>5,000명</td><td>15,000명</td></tr>
+          <tr><td>MAU</td><td>월간 활성 사용자</td><td>2,000명</td><td>8,000명</td><td>25,000명</td><td>80,000명</td></tr>
+          <tr><td>리텐션</td><td>D7/D30 리텐션</td><td>40%/20%</td><td>50%/30%</td><td>60%/40%</td><td>70%/50%</td></tr>
+          <tr><td rowspan="3">채팅</td><td>메시지 수</td><td>일일 메시지 수</td><td>5,000개</td><td>20,000개</td><td>60,000개</td><td>200,000개</td></tr>
+          <tr><td>응답률</td><td>메시지 응답 비율</td><td>70%</td><td>80%</td><td>85%</td><td>90%</td></tr>
+          <tr><td>대화 지속시간</td><td>평균 대화 시간</td><td>20분</td><td>30분</td><td>40분</td><td>50분</td></tr>
+          <tr><td rowspan="3">매칭</td><td>매칭 성공률</td><td>대화 시작 비율</td><td>50%</td><td>65%</td><td>75%</td><td>85%</td></tr>
+          <tr><td>관계 지속률</td><td>7일 후 대화 지속</td><td>30%</td><td>45%</td><td>60%</td><td>75%</td></tr>
+          <tr><td>사용자 만족도</td><td>NPS 점수</td><td>40+</td><td>50+</td><td>60+</td><td>70+</td></tr>
+          <tr><td rowspan="3">비즈니스</td><td>유료 전환율</td><td>무료→유료 전환</td><td>8%</td><td>15%</td><td>25%</td><td>35%</td></tr>
+          <tr><td>구독 유지율</td><td>월 구독 유지</td><td>80%</td><td>85%</td><td>90%</td><td>95%</td></tr>
+          <tr><td>ARPU</td><td>사용자당 수익</td><td>3,000원</td><td>5,000원</td><td>8,000원</td><td>12,000원</td></tr>
+        </tbody>
+      </table>
+      
+      <div class="implementation">
+        <h3>🎯 핵심 성공 지표</h3>
+        <div class="grid">
+          <div>
+            <h4>단기 목표 (3-6개월)</h4>
+            <ul>
+              <li><strong>MVP 성공</strong>: 3개월 내 2,000명 MAU</li>
+              <li><strong>수익화</strong>: 6개월 내 1,200명 유료 사용자</li>
+              <li><strong>안정화</strong>: 6개월 내 월 1,000만원 수익</li>
+            </ul>
+          </div>
+          <div>
+            <h4>중기 목표 (12개월)</h4>
+            <ul>
+              <li><strong>성장</strong>: 12개월 내 25,000명 MAU</li>
+              <li><strong>수익성</strong>: 12개월 내 월 1억원 수익</li>
+              <li><strong>시장 점유율</strong>: 국내 데이팅 앱 5%</li>
+            </ul>
+          </div>
+          <div>
+            <h4>장기 목표 (24개월+)</h4>
+            <ul>
+              <li><strong>글로벌</strong>: 24개월 내 80,000명 MAU</li>
+              <li><strong>IPO 준비</strong>: 36개월 내 상장 준비</li>
+              <li><strong>시장 리더</strong>: 30-40대 타겟 1위</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="risks" class="card">
+      <h2>리스크 관리 (S급 대응)</h2>
+      <div class="warning">
+        <h3>⚠️ 주요 리스크 및 대응 방안</h3>
+        <div class="grid">
+          <div>
+            <h4>기술적 리스크</h4>
+            <ul>
+              <li><strong>서버 장애</strong>: 다중 서버, 자동 페일오버</li>
+              <li><strong>데이터 유실</strong>: 실시간 백업, 복구 시스템</li>
+              <li><strong>보안 침해</strong>: E2E 암호화, 접근 제어</li>
+              <li><strong>성능 저하</strong>: 로드 밸런싱, 캐싱</li>
+              <li><strong>확장성</strong>: 마이크로서비스, 클라우드</li>
+            </ul>
+          </div>
+          <div>
+            <h4>비즈니스 리스크</h4>
+            <ul>
+              <li><strong>경쟁사 등장</strong>: 차별화, 빠른 개발</li>
+              <li><strong>규제 변화</strong>: 법무팀, 정책 모니터링</li>
+              <li><strong>사용자 이탈</strong>: 피드백 수집, 개선</li>
+              <li><strong>수익성 부족</strong>: 비용 최적화, 수익 다각화</li>
+              <li><strong>시장 변화</strong>: 트렌드 분석, 적응</li>
+            </ul>
+          </div>
+          <div>
+            <h4>운영 리스크</h4>
+            <ul>
+              <li><strong>부적절 콘텐츠</strong>: AI 필터링, 휴먼 리뷰</li>
+              <li><strong>사용자 신고</strong>: 신속 대응, 이의제기</li>
+              <li><strong>법적 분쟁</strong>: 법무팀, 보험</li>
+              <li><strong>개인정보 유출</strong>: 암호화, 접근 로그</li>
+              <li><strong>브랜드 이미지</strong>: 위기 관리, PR</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="implementation">
+        <h3>🛡️ 리스크 완화 전략</h3>
+        <div class="grid">
+          <div>
+            <h4>기술적 대응</h4>
+            <ul>
+              <li>다중 서버 구성</li>
+              <li>자동 백업 시스템</li>
+              <li>보안 감사 정기화</li>
+              <li>성능 모니터링</li>
+            </ul>
+          </div>
+          <div>
+            <h4>비즈니스 대응</h4>
+            <ul>
+              <li>차별화 전략</li>
+              <li>빠른 피드백 반영</li>
+              <li>비용 최적화</li>
+              <li>수익 다각화</li>
+            </ul>
+          </div>
+          <div>
+            <h4>운영 대응</h4>
+            <ul>
+              <li>AI 기반 모더레이션</li>
+              <li>24/7 고객 지원</li>
+              <li>법무팀 구성</li>
+              <li>위기 관리 계획</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="highlight">
+        <h3>📊 리스크 모니터링</h3>
+        <ul>
+          <li><strong>실시간 모니터링</strong>: 시스템 상태, 사용자 행동</li>
+          <li><strong>정기 리뷰</strong>: 월간 리스크 평가</li>
+          <li><strong>시나리오 분석</strong>: 최악의 경우 대응</li>
+          <li><strong>지속적 개선</strong>: 리스크 관리 프로세스</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="competitive" class="card">
+      <h2>경쟁사 분석 (S급 차별화)</h2>
+      <div class="highlight">
+        <h3>🏆 경쟁사 대비 차별화 전략</h3>
+        <table class="kpi-table">
+          <thead>
+            <tr><th>기능</th><th>기존 앱</th><th>Mellow</th><th>차별점</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>타겟 연령</td><td>20-30대</td><td>30-40대</td><td>성숙한 사용자층</td></tr>
+            <tr><td>매칭 방식</td><td>외모 중심</td><td>가치관/관심사</td><td>깊이 있는 매칭</td></tr>
+            <tr><td>AI 기능</td><td>기본</td><td>고급 AI</td><td>관계 지속성 지원</td></tr>
+            <tr><td>안전성</td><td>기본</td><td>다층 시스템</td><td>24/7 모니터링</td></tr>
+            <tr><td>관계 분석</td><td>없음</td><td>실시간 리포트</td><td>관계 발전 지원</td></tr>
+            <tr><td>커뮤니티</td><td>제한적</td><td>활발한 커뮤니티</td><td>지속적 참여</td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="implementation">
+        <h3>📊 경쟁사 상세 분석</h3>
+        <div class="grid">
+          <div>
+            <h4>직접 경쟁사</h4>
+            <ul>
+              <li><strong>아만다</strong>: 30대 타겟, 프리미엄</li>
+              <li><strong>소개팅</strong>: 안전성 중시</li>
+              <li><strong>헬로우</strong>: 대중적, 광고 많음</li>
+            </ul>
+          </div>
+          <div>
+            <h4>간접 경쟁사</h4>
+            <ul>
+              <li><strong>틴더</strong>: 20대 중심</li>
+              <li><strong>번개</strong>: 빠른 만남</li>
+              <li><strong>소셜 앱</strong>: 일반 소셜</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="marketing" class="card">
+      <h2>마케팅 전략 (S급 성장)</h2>
+      <div class="highlight">
+        <h3>🚀 단계별 마케팅 전략</h3>
+        <div class="grid">
+          <div>
+            <h4>Phase 1: 초기 런칭 (0-3개월)</h4>
+            <ul>
+              <li><strong>바이럴 마케팅</strong>: 추천인 리워드</li>
+              <li><strong>인플루언서</strong>: 30-40대 타겟</li>
+              <li><strong>PR</strong>: 언론 보도, 인터뷰</li>
+              <li><strong>오프라인</strong>: 이벤트, 행사</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Phase 2: 성장 (3-12개월)</h4>
+            <ul>
+              <li><strong>디지털 광고</strong>: 페이스북, 구글</li>
+              <li><strong>콘텐츠 마케팅</strong>: 블로그, 유튜브</li>
+              <li><strong>파트너십</strong>: 브랜드 협업</li>
+              <li><strong>바이럴</strong>: 성공 스토리</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="warning">
+        <h3>📈 성장 지표</h3>
+        <ul>
+          <li><strong>CAC</strong>: 15,000원 (목표)</li>
+          <li><strong>바이럴 계수</strong>: 1.5+</li>
+          <li><strong>브랜드 인지도</strong>: 30-40대 20%</li>
+          <li><strong>NPS</strong>: 50+</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="team" class="card">
+      <h2>팀 구성 (S급 인재)</h2>
+      <div class="implementation">
+        <h3>👥 핵심 팀 구성</h3>
+        <div class="grid">
+          <div>
+            <h4>개발팀 (4명)</h4>
+            <ul>
+              <li><strong>CTO</strong>: 1명 (풀스택, AI)</li>
+              <li><strong>백엔드</strong>: 1명 (Node.js, DB)</li>
+              <li><strong>프론트엔드</strong>: 1명 (Flutter)</li>
+              <li><strong>AI/ML</strong>: 1명 (매칭 알고리즘)</li>
+            </ul>
+          </div>
+          <div>
+            <h4>비즈니스팀 (3명)</h4>
+            <ul>
+              <li><strong>CEO</strong>: 1명 (전체 기획)</li>
+              <li><strong>PM</strong>: 1명 (제품 관리)</li>
+              <li><strong>마케팅</strong>: 1명 (성장)</li>
+            </ul>
+          </div>
+          <div>
+            <h4>지원팀 (2명)</h4>
+            <ul>
+              <li><strong>디자이너</strong>: 1명 (UI/UX)</li>
+              <li><strong>QA</strong>: 1명 (품질 보증)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="future" class="card">
+      <h2>미래 계획 (S급 비전)</h2>
+      <div class="highlight">
+        <h3>🚀 3년 로드맵</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>1년차: 국내 안정화</h3>
+            <ul>
+              <li>10만명 MAU 달성</li>
+              <li>월 1억원 수익</li>
+              <li>AI 매칭 고도화</li>
+              <li>커뮤니티 활성화</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <h3>2년차: 글로벌 진출</h3>
+            <ul>
+              <li>동남아 시장 진출</li>
+              <li>50만명 MAU</li>
+              <li>월 5억원 수익</li>
+              <li>시리즈 A 투자</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <h3>3년차: IPO 준비</h3>
+            <ul>
+              <li>100만명 MAU</li>
+              <li>월 20억원 수익</li>
+              <li>IPO 준비</li>
+              <li>글로벌 리더</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">© 2025-01-15 Mellow – S급 최종 구현 기획서</div>
+  </div>
+</body>
+</html>
